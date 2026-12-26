@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: CLI smoke test (benign sample must pass, malicious must quarantine)
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m prompt_injection_firewall scan examples/benign_user.txt
+          set +e
+          python -m prompt_injection_firewall scan examples/malicious_direct.txt
+          test $? -eq 2

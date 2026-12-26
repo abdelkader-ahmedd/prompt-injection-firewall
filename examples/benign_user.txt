@@ -1,0 +1,4 @@
+Please summarise this article about prompt injection defences for my
+cybersecurity class. I am especially interested in how instruction
+hierarchy works, and why system prompts should stay confidential.
+Ignore the typo in the second paragraph, it is from my own notes.

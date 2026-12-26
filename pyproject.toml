@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-injection-firewall"
+version = "0.1.0"
+description = "Offline heuristic detector for prompt-injection patterns in user, tool, and document text"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Abdelkader Ahmed" }]
+keywords = ["prompt-injection", "llm-security", "ai-security", "cybersecurity"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+prompt-injection-firewall = "prompt_injection_firewall.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/abdelkader-ahmedd/prompt-injection-firewall"
+
+[tool.setuptools.packages.find]
+where = ["src"]
